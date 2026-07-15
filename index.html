@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
 
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h2{
+    margin-bottom:20px;
+    text-shadow:0 2px 5px rgba(0,0,0,.3);
+}
+
+.heart{
+    font-size:120px;
+    cursor:pointer;
+    transition:.5s;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+.message{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    background:rgba(255,255,255,.2);
+    padding:20px;
+    border-radius:20px;
+    backdrop-filter:blur(8px);
+}
+
+.show{
+    display:block;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+.floating{
+    position:absolute;
+    color:#fff;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Tap the Heart ❤️</h2>
+
+<div class="heart" onclick="openHeart()">❤️</div>
+
+<div class="message" id="msg">
+    <h3>💌 A Message For You</h3>
+    <br>
+    <p>
+        Sometimes words are not enough to express what someone means to us.
+        You make life brighter just by being yourself.
+        Thank you for being wonderful.
+        ❤️
+    </p>
+</div>
+
+</div>
+
+<script>
+function openHeart(){
+    document.getElementById("msg").classList.add("show");
+}
+
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="floating";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+
+},300);
+</script>
+
+</body>
+</html>
