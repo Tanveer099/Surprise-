@@ -1,1 +1,31 @@
+<div id="box">
+  <h2>Are you going to block me? 😭</h2>
+  <button onclick="block()">Block 😈</button>
+  <button onclick="stay()">Don't block ❤️</button>
+</div>
 
+<script>
+function block(){
+  document.getElementById("box").innerHTML =
+  "<h2>Nice try 😏 You can't escape that easily 😂</h2>";
+}
+
+function stay(){
+  document.getElementById("box").innerHTML =
+  `
+  <h2>Okay... one more chance ❤️</h2>
+  <button onclick="message()">Message me 💬</button>
+  <button onclick="leave()">Leave 🚪</button>
+  `;
+}
+
+function leave(){
+  document.getElementById("box").innerHTML =
+  "<h2>Are you sure? 🥺 Try again...</h2>";
+}
+
+function message(){
+  document.getElementById("box").innerHTML =
+  "<h2>Good choice 😄 Let's talk ❤️</h2>";
+}
+</script>
